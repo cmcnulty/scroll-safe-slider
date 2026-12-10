@@ -27,6 +27,18 @@ export class RangeSliderTouchComponent {
 
   @Prop() disabled?: boolean;
 
+  /**
+   * Show a faint thumb that follows the pointer while dragging, as feedback between snaps.
+   * Intended for sliders whose steps are far apart on screen.
+   */
+  @Prop() ghostThumb = false;
+
+  /**
+   * Animate the thumb and fill to each snapped value while dragging, instead of jumping.
+   * Intended for sliders whose steps are far apart on screen; with fine steps it makes the thumb lag the pointer.
+   */
+  @Prop() animateSnap = false;
+
   @Watch('min')
   @Watch('max')
   protected rangeChanged(): void {
@@ -42,6 +54,8 @@ export class RangeSliderTouchComponent {
 
   @State() active = false;
   @State() touch = false;
+  /** Unsnapped pointer position (0-100) while dragging, for the ghost thumb. */
+  @State() ghostPercent = 0;
 
   /** Used for change detection. */
   private _value?: number;
@@ -59,12 +73,14 @@ export class RangeSliderTouchComponent {
 
     let percent = ((input.clientX - rect.x) * 100) / rect.width;
     percent = clamp(percent, 0, 100);
+    if (this.ghostThumb) {
+      this.ghostPercent = percent;
+    }
 
     this.value = this.min + (percent / 100) * (this.max - this.min);
 
     if (this.step) {
-      const snap = percent < 25 ? Math.floor : percent > 75 ? Math.ceil : Math.round;
-      this.value = snap((this.value - this.min) / this.step) * this.step + this.min;
+      this.value = Math.round((this.value - this.min) / this.step) * this.step + this.min;
     }
 
     this.value = clamp(this.value, this.min, this.max);
@@ -231,7 +247,7 @@ export class RangeSliderTouchComponent {
 
     return (
       <Host
-        class={{ active: this.active, touch: this.touch, disabled: !!this.disabled }}
+        class={{ active: this.active, touch: this.touch, disabled: !!this.disabled, 'snap-animate': this.animateSnap }}
         tabIndex={this.disabled ? -1 : 0}
         role='slider'
         aria-valuemin={this.min}
@@ -254,6 +270,12 @@ export class RangeSliderTouchComponent {
               </div>
             </div>
           </div>
+
+          {this.ghostThumb && (
+            <div class='ghost' style={{ transform: `translateX(${this.ghostPercent - 100}%)` }}>
+              <div class='ghost-handle' part='ghost'></div>
+            </div>
+          )}
 
           <div class='thumb' style={{ transform: `translateX(${pos}%)` }}>
             <div class='handle' part='thumb' style={{ transform: `scale(${thumbScale})` }}></div>

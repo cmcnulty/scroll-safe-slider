@@ -290,3 +290,92 @@ describe('touch angle detection', () => {
     expect(rootInstance.active).toBe(true);
   });
 });
+
+// ─── Ghost thumb ─────────────────────────────────────────────────────────────
+
+describe('ghost thumb', () => {
+  it('tracks the unsnapped pointer position while the value snaps', async () => {
+    const { root, rootInstance, waitForChanges } = await newSliderPage(
+      '<scroll-safe-slider min="0" max="100" step="50" value="0" ghost-thumb></scroll-safe-slider>',
+    );
+    rootInstance.elSlider.getBoundingClientRect = () => ({ x: 0, width: 200 }) as DOMRect;
+
+    root.dispatchEvent(new MouseEvent('mousedown', { clientX: 0, bubbles: true }));
+    window.dispatchEvent(new MouseEvent('mousemove', { clientX: 60 }));
+    await waitForChanges();
+
+    expect(rootInstance.active).toBe(true);
+    expect(rootInstance.value).toBe(50);
+    expect(rootInstance.ghostPercent).toBe(30);
+    const ghost = root.shadowRoot.querySelector('.ghost') as HTMLElement;
+    expect(ghost.style.transform).toBe('translateX(-70%)');
+
+    window.dispatchEvent(new MouseEvent('mouseup', { clientX: 60 }));
+    await waitForChanges();
+    expect(rootInstance.active).toBe(false);
+  });
+});
+
+// ─── Snap animation ──────────────────────────────────────────────────────────
+
+describe('snap animation', () => {
+  async function dragTo(html: string, clientX: number) {
+    const page = await newSliderPage(html);
+    page.rootInstance.elSlider.getBoundingClientRect = () => ({ x: 0, width: 200 }) as DOMRect;
+    page.root.dispatchEvent(new MouseEvent('mousedown', { clientX: 0, bubbles: true }));
+    window.dispatchEvent(new MouseEvent('mousemove', { clientX }));
+    await page.waitForChanges();
+    return page;
+  }
+
+  afterEach(() => window.dispatchEvent(new MouseEvent('mouseup', { clientX: 0 })));
+
+  it('is off by default', async () => {
+    const { root } = await dragTo('<scroll-safe-slider step="50" value="0"></scroll-safe-slider>', 60);
+    expect(root).not.toHaveClass('snap-animate');
+  });
+
+  it('turns on with animate-snap', async () => {
+    const { root } = await dragTo('<scroll-safe-slider step="50" value="0" animate-snap></scroll-safe-slider>', 60);
+    expect(root).toHaveClass('snap-animate');
+  });
+});
+
+describe('ghost thumb default', () => {
+  it('is not rendered without ghost-thumb', async () => {
+    const { root } = await newSliderPage('<scroll-safe-slider step="50"></scroll-safe-slider>');
+    expect(root.shadowRoot.querySelector('.ghost')).toBeNull();
+  });
+});
+
+// ─── Value snapping ──────────────────────────────────────────────────────────
+
+describe('value snapping', () => {
+  afterEach(() => window.dispatchEvent(new MouseEvent('mouseup', { clientX: 0 })));
+
+  // 0–4 with step 1 on a 200px track: one step every 50px (25%).
+  async function dragTo(clientX: number) {
+    const page = await newSliderPage('<scroll-safe-slider min="0" max="4" step="1" value="2"></scroll-safe-slider>');
+    page.rootInstance.elSlider.getBoundingClientRect = () => ({ x: 0, width: 200 }) as DOMRect;
+    page.root.dispatchEvent(new MouseEvent('mousedown', { clientX: 100, bubbles: true }));
+    window.dispatchEvent(new MouseEvent('mousemove', { clientX }));
+    await page.waitForChanges();
+    return page.rootInstance.value;
+  }
+
+  it('stays on the first step until past the midpoint to min', async () => {
+    expect(await dragTo(44)).toBe(1); // 22%: just left of tick 1
+    expect(await dragTo(26)).toBe(1); // 13%: still nearer tick 1
+    expect(await dragTo(24)).toBe(0); // 12%: nearer min
+  });
+
+  it('stays on the last step until past the midpoint to max', async () => {
+    expect(await dragTo(156)).toBe(3); // 78%: just right of tick 3
+    expect(await dragTo(176)).toBe(4); // 88%: nearer max
+  });
+
+  it('reaches min and max when dragged past the track', async () => {
+    expect(await dragTo(-50)).toBe(0);
+    expect(await dragTo(250)).toBe(4);
+  });
+});

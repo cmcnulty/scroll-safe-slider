@@ -175,6 +175,10 @@
       <scroll-safe-slider min="25" max="555" value="444" step="50"></scroll-safe-slider>
     </div>
     <div class="slider">
+      <div class="label">Coarse steps with ghost-thumb + animate-snap</div>
+      <scroll-safe-slider id="ticks-coarse" min="0" max="4" value="1" step="1" ghost-thumb animate-snap></scroll-safe-slider>
+    </div>
+    <div class="slider">
       <div class="label">Disabled</div>
       <scroll-safe-slider disabled></scroll-safe-slider>
     </div>
@@ -272,6 +276,7 @@
     document.querySelector('#ticks-basic').ticks = Array.from({ length: 11 }, (_, i) => i * 10);
     document.querySelector('#ticks-decimal').ticks = [0, 1, 2, 3, 4, 5];
     document.querySelector('#ticks-native').ticks = Array.from({ length: 11 }, (_, i) => i * 10);
+    document.querySelector('#ticks-coarse').ticks = [0, 1, 2, 3, 4];
 
     const themeRange = document.querySelector('#toggle-theme');
     themeRange.addEventListener('click', () => {
