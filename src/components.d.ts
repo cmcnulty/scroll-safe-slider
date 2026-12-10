@@ -9,7 +9,17 @@ import { RangeSliderChangeEvent } from "./components/range-slider-touch/range-sl
 export { RangeSliderChangeEvent } from "./components/range-slider-touch/range-slider-touch";
 export namespace Components {
     interface ScrollSafeSlider {
+        /**
+          * Animate the thumb and fill to each snapped value while dragging, instead of jumping. Intended for sliders whose steps are far apart on screen; with fine steps it makes the thumb lag the pointer.
+          * @default false
+         */
+        "animateSnap": boolean;
         "disabled"?: boolean;
+        /**
+          * Show a faint thumb that follows the pointer while dragging, as feedback between snaps. Intended for sliders whose steps are far apart on screen.
+          * @default false
+         */
+        "ghostThumb": boolean;
         /**
           * @default 100
          */
@@ -68,7 +78,17 @@ declare global {
 }
 declare namespace LocalJSX {
     interface ScrollSafeSlider {
+        /**
+          * Animate the thumb and fill to each snapped value while dragging, instead of jumping. Intended for sliders whose steps are far apart on screen; with fine steps it makes the thumb lag the pointer.
+          * @default false
+         */
+        "animateSnap"?: boolean;
         "disabled"?: boolean;
+        /**
+          * Show a faint thumb that follows the pointer while dragging, as feedback between snaps. Intended for sliders whose steps are far apart on screen.
+          * @default false
+         */
+        "ghostThumb"?: boolean;
         /**
           * @default 100
          */
@@ -113,6 +133,8 @@ declare namespace LocalJSX {
         "step": number;
         "time": number;
         "disabled": boolean;
+        "ghostThumb": boolean;
+        "animateSnap": boolean;
     }
 
     interface IntrinsicElements {
