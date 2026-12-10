@@ -1,6 +1,6 @@
 {
   "name": "scroll-safe-slider",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "A scroll-safe range slider web component with touch angle detection, keyboard navigation, and flexible styling.",
   "keywords": [
     "input",
