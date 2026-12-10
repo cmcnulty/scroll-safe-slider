@@ -11,6 +11,7 @@ A range slider web component built for touch. Detects scroll intent using touch 
 - **Keyboard navigation** — Arrow keys, Page Up/Down, Home/End mirror native `<input type="range">` behavior
 - **Flexible styling** — CSS custom properties for track height, thumb size, and more; shadow parts for full control
 - **Tick marks** — pass an array of values to render MD-style two-color tick marks
+- **Coarse-step feedback** — optional ghost thumb and snap animation for sliders with few, widely spaced values
 - Responsive, shadow DOM, zero dependencies
 
 ## Installation
@@ -40,6 +41,8 @@ import 'scroll-safe-slider';
 | `time` | `time` | Long-press activation time (ms) | `number` | `300` |
 | `ticks` | — | Tick mark values (set via JS) | `number[]` | `[]` |
 | `disabled` | `disabled` | Disables the slider | `boolean` | `undefined` |
+| `ghostThumb` | `ghost-thumb` | Show a faint thumb that follows the pointer while dragging (see [Coarse steps](#coarse-steps)) | `boolean` | `false` |
+| `animateSnap` | `animate-snap` | Animate the thumb to each snapped value while dragging, instead of jumping (see [Coarse steps](#coarse-steps)) | `boolean` | `false` |
 
 ## Events
 
@@ -61,6 +64,8 @@ The component inherits `color` for its fill color. Available CSS custom properti
 | `--background-opacity` | `0.15` | Unfilled track opacity |
 | `--tick-size` | `4px` | Tick mark diameter |
 | `--tick-active-color` | `#fff` | Tick color on the filled region |
+| `--ghost-opacity` | `0.3` | Ghost thumb opacity while dragging (`ghost-thumb`) |
+| `--snap-duration` | `100ms` | Snap animation length while dragging (`animate-snap`) |
 
 ```css
 scroll-safe-slider {
@@ -80,6 +85,7 @@ scroll-safe-slider {
 | `fill` | The filled (active) portion |
 | `back` | The unfilled background portion |
 | `tick` | Individual tick mark elements |
+| `ghost` | The ghost thumb (only rendered with `ghost-thumb`) |
 
 ```css
 scroll-safe-slider::part(thumb) {
@@ -95,6 +101,23 @@ Ticks must be set programmatically:
 const slider = document.querySelector('scroll-safe-slider');
 slider.ticks = Array.from({ length: 11 }, (_, i) => i * 10); // every 10 units
 ```
+
+## Coarse steps
+
+When a slider has only a few values, its steps are far apart on screen, and dragging shows nothing until the thumb jumps to the next value. Two opt-in attributes help:
+
+- `ghost-thumb` shows a faint thumb under the pointer while dragging, so it's clear the slider is grabbed. (Mouse only for now.)
+- `animate-snap` makes the thumb and fill glide to each new value instead of jumping.
+
+```html
+<scroll-safe-slider min="0" max="4" step="1" value="1" ghost-thumb animate-snap></scroll-safe-slider>
+
+<script>
+  document.querySelector('scroll-safe-slider').ticks = [0, 1, 2, 3, 4];
+</script>
+```
+
+Both are off by default. On sliders with fine steps, the ghost hides under the real thumb, and `animate-snap` makes the thumb trail the pointer.
 
 ## Angular
 
