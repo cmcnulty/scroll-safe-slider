@@ -1,0 +1,3 @@
+# Template files this package leaves out (see cmcnulty/workflows): Stencil builds and tests it with its own tools
+vitest.config.ts
+tsconfig.build.json

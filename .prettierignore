@@ -1,0 +1,13 @@
+dist/
+coverage/
+site/
+package-lock.json
+.claude/
+
+# Stencil's output, and the files it generates on each build
+www/
+loader/
+.stencil/
+src/components.d.ts
+src/components/*/readme.md
+CLAUDE.md
