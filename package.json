@@ -78,7 +78,7 @@
     "@stencil/core": "^4.12.4",
     "@stencil/sass": "^3.0.9",
     "@types/jest": "^29.5.6",
-    "@types/node": "^22.20.8",
+    "@types/node": "^26.6.11",
     "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-prettier": "^5.5.7",
