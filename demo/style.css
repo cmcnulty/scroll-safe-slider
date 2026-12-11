@@ -1,0 +1,197 @@
+/* The palette and base styles of the other packages' demos */
+:root {
+    color-scheme: light dark;
+    --bg: #fbfbfa;
+    --fg: #1d1d1b;
+    --muted: #5f5e5a;
+    --line: #e2e1dc;
+    --panel: #ffffff;
+    --code: #f2f1ed;
+    --accent: #1f6f5c;
+    font:
+        16px/1.5 system-ui,
+        -apple-system,
+        'Segoe UI',
+        sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #161615;
+        --fg: #ecebe6;
+        --muted: #a3a29c;
+        --line: #33322f;
+        --panel: #1e1e1c;
+        --code: #262624;
+        --accent: #6cc4a8;
+    }
+}
+
+body {
+    max-width: 68rem;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem;
+}
+
+header {
+    margin-bottom: 2rem;
+}
+
+h1 {
+    font-size: 2rem;
+    margin: 0;
+    letter-spacing: -0.02em;
+}
+
+h2 {
+    font-size: 1.125rem;
+    margin: 2.5rem 0 0.5rem;
+}
+
+.lede {
+    color: var(--muted);
+    max-width: 40rem;
+    margin: 0.5rem 0 1rem;
+}
+
+pre {
+    background: var(--code);
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    overflow-x: auto;
+    font-size: 0.8125rem;
+    margin: 0;
+}
+
+.install {
+    display: inline-block;
+}
+
+code {
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+}
+
+.note {
+    color: var(--muted);
+    max-width: 40rem;
+    margin: 0 0 1rem;
+}
+
+footer {
+    margin-top: 3rem;
+    font-size: 0.875rem;
+    color: var(--muted);
+}
+
+a {
+    color: var(--accent);
+}
+
+/* The sliders */
+scroll-safe-slider {
+    display: block;
+    color: var(--accent);
+}
+
+scroll-safe-slider.native {
+    --track-height: 4px;
+    --active-track-height: 6px;
+    --thumb-size: 22px;
+    --border-radius: 3px;
+}
+
+scroll-safe-slider.pill {
+    --track-height: 20px;
+    --active-track-height: 20px;
+    --border-radius: 10px;
+    --background-opacity: 0.2;
+}
+
+scroll-safe-slider.pill::part(thumb) {
+    display: none;
+}
+
+scroll-safe-slider.subtle {
+    --track-height: 2px;
+    --active-track-height: 8px;
+    --thumb-size: 14px;
+    --border-radius: 2px;
+    --background-opacity: 0.2;
+    color: var(--muted);
+}
+
+/* Try it: a scrolling panel of settings, phone-sized */
+.panel {
+    max-width: 26rem;
+    height: 24rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 0.5rem 1rem;
+}
+
+.setting {
+    padding: 0.875rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.setting:last-child {
+    border-bottom: none;
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.625rem;
+    font-size: 0.9375rem;
+}
+
+output {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Options, styling and events */
+.examples {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr));
+    gap: 1rem;
+}
+
+.example {
+    display: grid;
+    gap: 0.875rem;
+    align-content: start;
+    min-width: 0;
+    margin: 0;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 1rem;
+}
+
+.example .row {
+    margin-bottom: 0;
+}
+
+.log {
+    min-height: 9rem;
+    margin: 0;
+    padding-left: 1.5rem;
+    font:
+        0.875rem ui-monospace,
+        'SF Mono',
+        Menlo,
+        monospace;
+    color: var(--muted);
+}
+
+.log .change {
+    color: var(--accent);
+    font-weight: 600;
+}

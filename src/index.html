@@ -1,291 +1,300 @@
-<!DOCTYPE html>
+<!doctype html>
 <html dir="ltr" lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0" />
+        <title>Range Slider Touch</title>
 
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0" />
-  <title>Range Slider Touch</title>
+        <script type="module" src="/build/scroll-safe-slider.esm.js"></script>
+        <script nomodule src="/build/scroll-safe-slider.js"></script>
 
-  <script type="module" src="/build/scroll-safe-slider.esm.js"></script>
-  <script nomodule src="/build/scroll-safe-slider.js"></script>
+        <style>
+            html,
+            body {
+                width: 100%;
+                height: 100%;
+            }
 
-  <style>
-    html,
-    body {
-      width: 100%;
-      height: 100%;
-    }
+            body {
+                margin: 0;
+                font-family: Arial, Helvetica, sans-serif;
+            }
 
-    body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-    }
+            .app {
+                display: flex;
+                flex-direction: column;
+                padding: 10px;
+                gap: 10px;
+                background-color: #222;
+                color: #ccc;
+            }
 
-    .app {
-      display: flex;
-      flex-direction: column;
-      padding: 10px;
-      gap: 10px;
-      background-color: #222;
-      color: #ccc;
-    }
+            .app.light {
+                background-color: #ddd;
+                color: #444;
+            }
 
-    .app.light {
-      background-color: #ddd;
-      color: #444;
-    }
+            .app.light .slider {
+                background-color: #fff;
+            }
 
-    .app.light .slider {
-      background-color: #fff;
-    }
+            .slider {
+                padding: 10px;
+                border-radius: 5px;
+                background-color: #333;
+            }
 
-    .slider {
-      padding: 10px;
-      border-radius: 5px;
-      background-color: #333;
-    }
+            .slider .label {
+                margin: 0 0 10px 10px;
+                user-select: none;
+                display: flex;
+                justify-content: space-between;
+            }
 
-    .slider .label {
-      margin: 0 0 10px 10px;
-      user-select: none;
-      display: flex;
-      justify-content: space-between;
-    }
+            .slider .label .value {
+                opacity: 0.5;
+            }
 
-    .slider .label .value {
-      opacity: 0.5;
-    }
+            scroll-safe-slider {
+                color: #1f80ff;
+            }
 
-    scroll-safe-slider {
-      color: #1f80ff;
-    }
+            scroll-safe-slider.custom {
+                --border-radius: 3px;
+                --background-opacity: 0.1;
+                color: #ffdd22;
+            }
 
-    scroll-safe-slider.custom {
-      --border-radius: 3px;
-      --background-opacity: 0.1;
-      color: #ffdd22;
-    }
+            scroll-safe-slider.custom::part(thumb) {
+                display: none;
+            }
 
-    scroll-safe-slider.custom::part(thumb) {
-      display: none;
-    }
+            /* Native-style: thin track, larger thumb */
+            scroll-safe-slider.native-style {
+                --track-height: 4px;
+                --active-track-height: 6px;
+                --thumb-size: 22px;
+                --border-radius: 3px;
+                color: #1f80ff;
+            }
 
-    /* Native-style: thin track, larger thumb */
-    scroll-safe-slider.native-style {
-      --track-height: 4px;
-      --active-track-height: 6px;
-      --thumb-size: 22px;
-      --border-radius: 3px;
-      color: #1f80ff;
-    }
+            /* Thick track, no thumb (progress-bar style) */
+            scroll-safe-slider.thick {
+                --track-height: 10px;
+                --active-track-height: 20px;
+                --thumb-size: 20px;
+                --border-radius: 4px;
+                color: #22cc88;
+            }
 
-    /* Thick track, no thumb (progress-bar style) */
-    scroll-safe-slider.thick {
-      --track-height: 10px;
-      --active-track-height: 20px;
-      --thumb-size: 20px;
-      --border-radius: 4px;
-      color: #22cc88;
-    }
+            scroll-safe-slider.thick::part(thumb) {
+                display: none;
+            }
 
-    scroll-safe-slider.thick::part(thumb) {
-      display: none;
-    }
+            /* Pill / wide track */
+            scroll-safe-slider.pill {
+                --track-height: 20px;
+                --active-track-height: 20px;
+                --thumb-size: 20px;
+                --border-radius: 10px;
+                --background-opacity: 0.2;
+                color: #ff6644;
+            }
 
-    /* Pill / wide track */
-    scroll-safe-slider.pill {
-      --track-height: 20px;
-      --active-track-height: 20px;
-      --thumb-size: 20px;
-      --border-radius: 10px;
-      --background-opacity: 0.2;
-      color: #ff6644;
-    }
+            scroll-safe-slider.pill::part(thumb) {
+                display: none;
+            }
 
-    scroll-safe-slider.pill::part(thumb) {
-      display: none;
-    }
+            /* Subtle: very thin, muted */
+            scroll-safe-slider.subtle {
+                --track-height: 2px;
+                --active-track-height: 8px;
+                --thumb-size: 14px;
+                --border-radius: 2px;
+                --background-opacity: 0.2;
+                color: #aaaaaa;
+            }
 
-    /* Subtle: very thin, muted */
-    scroll-safe-slider.subtle {
-      --track-height: 2px;
-      --active-track-height: 8px;
-      --thumb-size: 14px;
-      --border-radius: 2px;
-      --background-opacity: 0.2;
-      color: #aaaaaa;
-    }
+            button {
+                background-color: #333;
+                border: none;
+                color: white;
+                padding: 10px 20px;
+                text-align: center;
+                text-decoration: none;
+                font-size: 16px;
+                border-radius: 5px;
+                user-select: none;
+                cursor: pointer;
+            }
 
-    button {
-      background-color: #333;
-      border: none;
-      color: white;
-      padding: 10px 20px;
-      text-align: center;
-      text-decoration: none;
-      font-size: 16px;
-      border-radius: 5px;
-      user-select: none;
-      cursor: pointer;
-    }
+            .app.light button {
+                background-color: #fff;
+                color: #444;
+            }
 
-    .app.light button {
-      background-color: #fff;
-      color: #444;
-    }
+            .header {
+                text-align: center;
+                padding: 0 10px;
+            }
 
-    .header {
-      text-align: center;
-      padding: 0 10px;
-    }
+            .header p {
+                opacity: 0.5;
+            }
+        </style>
+    </head>
 
-    .header p {
-      opacity: 0.5;
-    }
-  </style>
-</head>
+    <body>
+        <div class="app">
+            <div class="header">
+                <h2>Range Slider Touch</h2>
+                <p>
+                    View this on mobile. Chrome DevTools mobile view touch may also work. But the Firefox touch
+                    simulation is currently not working. Safari iOS was only tested secondary. This component was
+                    created mainly to replace the terrible input range on Android WebView.
+                </p>
+            </div>
 
-<body>
-  <div class="app">
-    <div class="header">
-      <h2>Range Slider Touch</h2>
-      <p>
-        View this on mobile. Chrome DevTools mobile view touch may also work. But the Firefox touch simulation is
-        currently not working. Safari iOS was only tested secondary. This component was created mainly to replace the
-        terrible input range on Android WebView.
-      </p>
-    </div>
+            <button id="toggle-theme">Toggle Theme</button>
 
-    <button id="toggle-theme">Toggle Theme</button>
+            <div class="slider">
+                <div class="label">Basic</div>
+                <scroll-safe-slider></scroll-safe-slider>
+            </div>
+            <div class="slider">
+                <div class="label">Initial value 0 (should be far left)</div>
+                <scroll-safe-slider value="0"></scroll-safe-slider>
+            </div>
+            <div class="slider">
+                <div class="label">Initial value 100 (should be far right)</div>
+                <scroll-safe-slider value="100"></scroll-safe-slider>
+            </div>
+            <div class="slider">
+                <div class="label">Values</div>
+                <scroll-safe-slider min="25" max="555" value="444" step="50"></scroll-safe-slider>
+            </div>
+            <div class="slider">
+                <div class="label">Coarse steps with ghost-thumb + animate-snap</div>
+                <scroll-safe-slider
+                    id="ticks-coarse"
+                    min="0"
+                    max="4"
+                    value="1"
+                    step="1"
+                    ghost-thumb
+                    animate-snap
+                ></scroll-safe-slider>
+            </div>
+            <div class="slider">
+                <div class="label">Disabled</div>
+                <scroll-safe-slider disabled></scroll-safe-slider>
+            </div>
+            <div class="slider">
+                <div class="label">Custom Style (no thumb)</div>
+                <scroll-safe-slider class="custom"></scroll-safe-slider>
+            </div>
+            <div class="slider">
+                <div class="label">Native-style (thin track, large thumb)</div>
+                <scroll-safe-slider class="native-style" value="60"></scroll-safe-slider>
+            </div>
+            <div class="slider">
+                <div class="label">Thick track, no thumb</div>
+                <scroll-safe-slider class="thick" value="40"></scroll-safe-slider>
+            </div>
+            <div class="slider">
+                <div class="label">Pill / full-height track</div>
+                <scroll-safe-slider class="pill" value="70"></scroll-safe-slider>
+            </div>
+            <div class="slider">
+                <div class="label">Subtle (thin, small thumb)</div>
+                <scroll-safe-slider class="subtle" value="30"></scroll-safe-slider>
+            </div>
+            <div class="slider">
+                <div class="label">Ticks every 10 (0–100)</div>
+                <scroll-safe-slider id="ticks-basic" value="50"></scroll-safe-slider>
+            </div>
+            <div class="slider">
+                <div class="label">Ticks at whole numbers (0–5 by 0.1)</div>
+                <scroll-safe-slider id="ticks-decimal" min="0" max="5" step="0.1" value="2.5"></scroll-safe-slider>
+            </div>
+            <div class="slider">
+                <div class="label">Native-style with ticks</div>
+                <scroll-safe-slider id="ticks-native" class="native-style" value="50"></scroll-safe-slider>
+            </div>
+            <div class="slider">
+                <div class="label">touch-action: none (no scroll interference)</div>
+                <scroll-safe-slider style="touch-action: pan-y" value="50"></scroll-safe-slider>
+            </div>
+            <div class="slider">
+                <div class="label">Native HTML Input Range</div>
+                <input type="range" style="width: 100%" />
+            </div>
+        </div>
 
-    <div class="slider">
-      <div class="label">Basic</div>
-      <scroll-safe-slider></scroll-safe-slider>
-    </div>
-    <div class="slider">
-      <div class="label">Initial value 0 (should be far left)</div>
-      <scroll-safe-slider value="0"></scroll-safe-slider>
-    </div>
-    <div class="slider">
-      <div class="label">Initial value 100 (should be far right)</div>
-      <scroll-safe-slider value="100"></scroll-safe-slider>
-    </div>
-    <div class="slider">
-      <div class="label">Values</div>
-      <scroll-safe-slider min="25" max="555" value="444" step="50"></scroll-safe-slider>
-    </div>
-    <div class="slider">
-      <div class="label">Coarse steps with ghost-thumb + animate-snap</div>
-      <scroll-safe-slider id="ticks-coarse" min="0" max="4" value="1" step="1" ghost-thumb animate-snap></scroll-safe-slider>
-    </div>
-    <div class="slider">
-      <div class="label">Disabled</div>
-      <scroll-safe-slider disabled></scroll-safe-slider>
-    </div>
-    <div class="slider">
-      <div class="label">Custom Style (no thumb)</div>
-      <scroll-safe-slider class="custom"></scroll-safe-slider>
-    </div>
-    <div class="slider">
-      <div class="label">Native-style (thin track, large thumb)</div>
-      <scroll-safe-slider class="native-style" value="60"></scroll-safe-slider>
-    </div>
-    <div class="slider">
-      <div class="label">Thick track, no thumb</div>
-      <scroll-safe-slider class="thick" value="40"></scroll-safe-slider>
-    </div>
-    <div class="slider">
-      <div class="label">Pill / full-height track</div>
-      <scroll-safe-slider class="pill" value="70"></scroll-safe-slider>
-    </div>
-    <div class="slider">
-      <div class="label">Subtle (thin, small thumb)</div>
-      <scroll-safe-slider class="subtle" value="30"></scroll-safe-slider>
-    </div>
-    <div class="slider">
-      <div class="label">Ticks every 10 (0–100)</div>
-      <scroll-safe-slider id="ticks-basic" value="50"></scroll-safe-slider>
-    </div>
-    <div class="slider">
-      <div class="label">Ticks at whole numbers (0–5 by 0.1)</div>
-      <scroll-safe-slider id="ticks-decimal" min="0" max="5" step="0.1" value="2.5"></scroll-safe-slider>
-    </div>
-    <div class="slider">
-      <div class="label">Native-style with ticks</div>
-      <scroll-safe-slider id="ticks-native" class="native-style" value="50"></scroll-safe-slider>
-    </div>
-    <div class="slider">
-      <div class="label">touch-action: none (no scroll interference)</div>
-      <scroll-safe-slider style="touch-action: pan-y;" value="50"></scroll-safe-slider>
-    </div>
-    <div class="slider">
-      <div class="label">Native HTML Input Range</div>
-      <input type="range" style="width: 100%" />
-    </div>
-  </div>
+        <script>
+            const app = document.querySelector('.app');
 
-  <script>
-    const app = document.querySelector('.app');
+            createRange('Step 10', { step: 10 });
+            createRange('Step 0.1', { step: 0.1 });
+            createRange('Long press shorter', { time: 150 });
+            createRange('Long press longer', { time: 600 });
 
-    createRange('Step 10', { step: 10 });
-    createRange('Step 0.1', { step: 0.1 });
-    createRange('Long press shorter', { time: 150 });
-    createRange('Long press longer', { time: 600 });
+            for (let i = 0; i < 100; i++) {
+                createRange();
+            }
 
-    for (let i = 0; i < 100; i++) {
-      createRange();
-    }
+            function createRange(text = 'Range Slider', attr = {}) {
+                const sliderEl = createElement({ tag: 'div', className: 'slider', parent: app });
+                const labelEl = createElement({ tag: 'div', className: 'label', parent: sliderEl });
+                createElement({ tag: 'div', className: 'text', text, parent: labelEl });
+                const valueEl = createElement({ tag: 'div', className: 'value', parent: labelEl });
+                const rangeEl = createElement({ tag: 'scroll-safe-slider', parent: sliderEl, attr });
+                rangeEl.addEventListener(
+                    'input',
+                    (event) => (valueEl.textContent = `${round(event?.detail?.value, 2)}`),
+                );
+            }
 
-    function createRange(text = 'Range Slider', attr = {}) {
-      const sliderEl = createElement({ tag: 'div', className: 'slider', parent: app });
-      const labelEl = createElement({ tag: 'div', className: 'label', parent: sliderEl });
-      createElement({ tag: 'div', className: 'text', text, parent: labelEl });
-      const valueEl = createElement({ tag: 'div', className: 'value', parent: labelEl });
-      const rangeEl = createElement({ tag: 'scroll-safe-slider', parent: sliderEl, attr });
-      rangeEl.addEventListener('input', (event) => (valueEl.textContent = `${round(event?.detail?.value, 2)}`));
-    }
+            function createElement({ tag, className, parent, attr, text }) {
+                const element = document.createElement(tag);
+                if (className) {
+                    element.className = className;
+                }
+                if (attr) {
+                    for (const key in attr) {
+                        element.setAttribute(key, attr[key]);
+                    }
+                }
+                if (text) {
+                    element.textContent = text;
+                }
+                if (parent) {
+                    parent.appendChild(element);
+                }
+                return element;
+            }
 
-    function createElement({ tag, className, parent, attr, text }) {
-      const element = document.createElement(tag);
-      if (className) {
-        element.className = className;
-      }
-      if (attr) {
-        for (const key in attr) {
-          element.setAttribute(key, attr[key]);
-        }
-      }
-      if (text) {
-        element.textContent = text;
-      }
-      if (parent) {
-        parent.appendChild(element);
-      }
-      return element;
-    }
+            function round(number, decimalPlace) {
+                if (decimalPlace) {
+                    const factor = Math.pow(10, decimalPlace);
+                    return Math.round(number * factor) / factor;
+                } else {
+                    return Math.round(number);
+                }
+            }
 
-    function round(number, decimalPlace) {
-      if (decimalPlace) {
-        const factor = Math.pow(10, decimalPlace);
-        return Math.round(number * factor) / factor;
-      } else {
-        return Math.round(number);
-      }
-    }
+            document.querySelector('#ticks-basic').ticks = Array.from({ length: 11 }, (_, i) => i * 10);
+            document.querySelector('#ticks-decimal').ticks = [0, 1, 2, 3, 4, 5];
+            document.querySelector('#ticks-native').ticks = Array.from({ length: 11 }, (_, i) => i * 10);
+            document.querySelector('#ticks-coarse').ticks = [0, 1, 2, 3, 4];
 
-    document.querySelector('#ticks-basic').ticks = Array.from({ length: 11 }, (_, i) => i * 10);
-    document.querySelector('#ticks-decimal').ticks = [0, 1, 2, 3, 4, 5];
-    document.querySelector('#ticks-native').ticks = Array.from({ length: 11 }, (_, i) => i * 10);
-    document.querySelector('#ticks-coarse').ticks = [0, 1, 2, 3, 4];
+            const themeRange = document.querySelector('#toggle-theme');
+            themeRange.addEventListener('click', () => {
+                app.classList.toggle('light');
+            });
 
-    const themeRange = document.querySelector('#toggle-theme');
-    themeRange.addEventListener('click', () => {
-      app.classList.toggle('light');
-    });
-
-    // Disabled context menu on touch long press.
-    window.addEventListener('contextmenu', (e) => e.preventDefault());
-  </script>
-</body>
-
+            // Disabled context menu on touch long press.
+            window.addEventListener('contextmenu', (e) => e.preventDefault());
+        </script>
+    </body>
 </html>

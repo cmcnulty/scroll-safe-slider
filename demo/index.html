@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>scroll-safe-slider: a range slider that lets the page scroll</title>
+        <meta
+            name="description"
+            content="A range slider web component for touch screens: vertical swipes scroll the page, horizontal swipes move the slider."
+        />
+        <link rel="stylesheet" href="./style.css" />
+    </head>
+    <body>
+        <header>
+            <h1>scroll-safe-slider</h1>
+            <p class="lede">
+                A range slider web component for touch screens. Swipe up or down across it and the page scrolls; swipe
+                sideways and the slider moves. So a page full of sliders still scrolls under your thumb.
+            </p>
+            <pre class="install"><code>npm install scroll-safe-slider</code></pre>
+        </header>
+
+        <main>
+            <section class="try">
+                <h2 id="try-heading">Try it on a phone</h2>
+                <p class="note">
+                    Scroll this list with your thumb on the sliders, then swipe one sideways. With a mouse, drag them;
+                    with a keyboard, tab to one and use the arrow keys, Page Up and Down, Home and End.
+                </p>
+                <div class="panel" role="group" aria-labelledby="try-heading" id="settings"></div>
+            </section>
+
+            <section>
+                <h2>Options</h2>
+                <div class="examples">
+                    <figure class="example">
+                        <div class="row">
+                            <span id="ex-default">Default: 0 to 100</span><output for="s-default"></output>
+                        </div>
+                        <scroll-safe-slider id="s-default" aria-labelledby="ex-default"></scroll-safe-slider>
+                        <pre><code>&lt;scroll-safe-slider&gt;&lt;/scroll-safe-slider&gt;</code></pre>
+                    </figure>
+
+                    <figure class="example">
+                        <div class="row"><span id="ex-step">Steps of 50</span><output for="s-step"></output></div>
+                        <scroll-safe-slider
+                            id="s-step"
+                            aria-labelledby="ex-step"
+                            min="50"
+                            max="500"
+                            step="50"
+                            value="250"
+                        ></scroll-safe-slider>
+                        <pre><code>&lt;scroll-safe-slider min="50" max="500" step="50" value="250"&gt;&lt;/scroll-safe-slider&gt;</code></pre>
+                    </figure>
+
+                    <figure class="example">
+                        <div class="row">
+                            <span id="ex-ticks">Decimals, with tick marks</span><output for="s-ticks"></output>
+                        </div>
+                        <scroll-safe-slider
+                            id="s-ticks"
+                            aria-labelledby="ex-ticks"
+                            min="0"
+                            max="5"
+                            step="0.1"
+                            value="2.5"
+                        ></scroll-safe-slider>
+                        <pre><code>&lt;scroll-safe-slider min="0" max="5" step="0.1" value="2.5"&gt;&lt;/scroll-safe-slider&gt;
+slider.ticks = [0, 1, 2, 3, 4, 5];</code></pre>
+                    </figure>
+
+                    <figure class="example">
+                        <div class="row">
+                            <span id="ex-coarse">A few values, with a ghost thumb and snapping</span
+                            ><output for="s-coarse"></output>
+                        </div>
+                        <scroll-safe-slider
+                            id="s-coarse"
+                            aria-labelledby="ex-coarse"
+                            min="0"
+                            max="4"
+                            step="1"
+                            value="1"
+                            ghost-thumb
+                            animate-snap
+                        ></scroll-safe-slider>
+                        <pre><code>&lt;scroll-safe-slider min="0" max="4" value="1" ghost-thumb animate-snap&gt;&lt;/scroll-safe-slider&gt;
+slider.ticks = [0, 1, 2, 3, 4];</code></pre>
+                    </figure>
+
+                    <figure class="example">
+                        <div class="row"><span id="ex-disabled">Disabled</span><output for="s-disabled"></output></div>
+                        <scroll-safe-slider id="s-disabled" aria-labelledby="ex-disabled" disabled></scroll-safe-slider>
+                        <pre><code>&lt;scroll-safe-slider disabled&gt;&lt;/scroll-safe-slider&gt;</code></pre>
+                    </figure>
+                </div>
+            </section>
+
+            <section>
+                <h2>Styling</h2>
+                <p class="note">
+                    The fill is the element's <code>color</code>. CSS custom properties set the sizes, and the
+                    <code>thumb</code> part can be styled or hidden.
+                </p>
+                <div class="examples">
+                    <figure class="example">
+                        <div class="row">
+                            <span id="ex-native">Thin track, large thumb</span><output for="s-native"></output>
+                        </div>
+                        <scroll-safe-slider
+                            id="s-native"
+                            class="native"
+                            aria-labelledby="ex-native"
+                            value="60"
+                        ></scroll-safe-slider>
+                        <pre><code>scroll-safe-slider {
+    --track-height: 4px;
+    --active-track-height: 6px;
+    --thumb-size: 22px;
+    --border-radius: 3px;
+}</code></pre>
+                    </figure>
+
+                    <figure class="example">
+                        <div class="row"><span id="ex-pill">Pill, no thumb</span><output for="s-pill"></output></div>
+                        <scroll-safe-slider
+                            id="s-pill"
+                            class="pill"
+                            aria-labelledby="ex-pill"
+                            value="70"
+                        ></scroll-safe-slider>
+                        <pre><code>scroll-safe-slider {
+    --track-height: 20px;
+    --active-track-height: 20px;
+    --border-radius: 10px;
+    --background-opacity: 0.2;
+}
+scroll-safe-slider::part(thumb) {
+    display: none;
+}</code></pre>
+                    </figure>
+
+                    <figure class="example">
+                        <div class="row"><span id="ex-subtle">Subtle</span><output for="s-subtle"></output></div>
+                        <scroll-safe-slider
+                            id="s-subtle"
+                            class="subtle"
+                            aria-labelledby="ex-subtle"
+                            value="30"
+                        ></scroll-safe-slider>
+                        <pre><code>scroll-safe-slider {
+    --track-height: 2px;
+    --active-track-height: 8px;
+    --thumb-size: 14px;
+    color: gray;
+}</code></pre>
+                    </figure>
+                </div>
+            </section>
+
+            <section>
+                <h2>Events</h2>
+                <p class="note">
+                    <code>input</code> fires on every change while dragging, and <code>change</code> once on release, if
+                    the value changed. Both carry <code>{ value }</code> in <code>detail</code>.
+                </p>
+                <div class="example">
+                    <scroll-safe-slider id="s-events" aria-label="Events example"></scroll-safe-slider>
+                    <ol id="log" class="log" aria-live="polite" aria-label="Event log"></ol>
+                    <pre><code>slider.addEventListener('change', (event) =&gt; console.log(event.detail.value));</code></pre>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <span id="version"></span> · <a href="https://github.com/cmcnulty/scroll-safe-slider">GitHub</a> ·
+            <a href="https://www.npmjs.com/package/scroll-safe-slider">npm</a> ·
+            <a href="./coverage/">Test coverage</a>
+        </footer>
+        <script type="module" src="./main.js"></script>
+    </body>
+</html>

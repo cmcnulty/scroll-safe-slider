@@ -1,160 +1,161 @@
 :host {
-  --track-height: 4px;
-  --active-track-height: 20px;
-  --thumb-size: 20px;
-  --background-opacity: 0.15;
-  --border-radius: 10px;
-  --ghost-opacity: 0.3;
-  --snap-duration: 100ms;
+    --track-height: 4px;
+    --active-track-height: 20px;
+    --thumb-size: 20px;
+    --background-opacity: 0.15;
+    --border-radius: 10px;
+    --ghost-opacity: 0.3;
+    --snap-duration: 100ms;
 
-  /* Internal: duration of thumb/fill movement. Instant while dragging, unless animate-snap is set. */
-  --_move-duration: 200ms;
+    /* Internal: duration of thumb/fill movement. Instant while dragging, unless animate-snap is set. */
+    --_move-duration: 200ms;
 
-  display: block;
-  margin: 0 10px;
-  cursor: pointer;
-  touch-action: pan-y;
-  -webkit-tap-highlight-color: transparent;
+    display: block;
+    margin: 0 10px;
+    cursor: pointer;
+    touch-action: pan-y;
+    -webkit-tap-highlight-color: transparent;
 }
 
 :host(:focus-visible) {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
-  border-radius: var(--border-radius);
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+    border-radius: var(--border-radius);
 }
 
 :host(.disabled) {
-  .slider {
-    opacity: 0.5;
-    pointer-events: none;
-  }
+    .slider {
+        opacity: 0.5;
+        pointer-events: none;
+    }
 }
 
 :host(.active:not(.touch)) {
-  .slider .ghost .ghost-handle {
-    opacity: var(--ghost-opacity, 0.3);
-  }
+    .slider .ghost .ghost-handle {
+        opacity: var(--ghost-opacity, 0.3);
+    }
 }
 
 :host(.active) {
-  --_move-duration: 0ms;
+    --_move-duration: 0ms;
 }
 
 :host(.active.snap-animate) {
-  --_move-duration: var(--snap-duration, 100ms);
+    --_move-duration: var(--snap-duration, 100ms);
 }
 
 .slider {
-  position: relative;
-  width: 100%;
-  height: max(var(--active-track-height, 20px), var(--thumb-size, 20px));
-  user-select: none;
-  -webkit-user-select: none;
-
-  .range {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: calc(50% - var(--active-track-height, 20px) / 2);
-    height: var(--active-track-height, 20px);
-    overflow: hidden;
-    border-radius: var(--border-radius);
-
-  }
-
-  .track {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: calc(50% - var(--track-height, 4px) / 2);
-    height: var(--track-height, 4px);
-    pointer-events: none;
-    transition: height 200ms, top 200ms;
-
-    &.expanded {
-      top: 0;
-      height: var(--active-track-height, 20px);
-    }
-
-    .back {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      opacity: var(--background-opacity);
-      background-color: currentColor;
-    }
-
-    .fore {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      transform-origin: left;
-      transition: transform var(--_move-duration) ease-out;
-      background-color: currentColor;
-    }
-
-    .tick {
-      position: absolute;
-      top: 50%;
-      width: var(--tick-size, 4px);
-      height: var(--tick-size, 4px);
-      border-radius: 50%;
-      transform: translate(-50%, -50%);
-      pointer-events: none;
-      background-color: currentColor;
-    }
-
-    .tick-active {
-      background-color: var(--tick-active-color, #fff);
-      /* Matches .fore so active ticks stay put while the fill animates. */
-      transition: left var(--_move-duration) ease-out;
-    }
-  }
-
-  .ghost {
-    position: absolute;
-    top: 0;
-    left: 0;
+    position: relative;
     width: 100%;
-    height: 100%;
-    pointer-events: none;
+    height: max(var(--active-track-height, 20px), var(--thumb-size, 20px));
+    user-select: none;
+    -webkit-user-select: none;
 
-    .ghost-handle {
-      position: absolute;
-      right: calc(var(--thumb-size, 20px) / -2);
-      top: calc(50% - var(--thumb-size, 20px) / 2);
-      width: var(--thumb-size, 20px);
-      height: var(--thumb-size, 20px);
-      border-radius: calc(var(--thumb-size, 20px) / 2);
-      background-color: currentColor;
-      opacity: 0;
-      transition: opacity 150ms;
+    .range {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: calc(50% - var(--active-track-height, 20px) / 2);
+        height: var(--active-track-height, 20px);
+        overflow: hidden;
+        border-radius: var(--border-radius);
     }
-  }
 
-  .thumb {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    transition: transform var(--_move-duration) ease-out;
+    .track {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: calc(50% - var(--track-height, 4px) / 2);
+        height: var(--track-height, 4px);
+        pointer-events: none;
+        transition:
+            height 200ms,
+            top 200ms;
 
-    .handle {
-      position: absolute;
-      right: calc(var(--thumb-size, 20px) / -2);
-      top: calc(50% - var(--thumb-size, 20px) / 2);
-      width: var(--thumb-size, 20px);
-      height: var(--thumb-size, 20px);
-      border-radius: calc(var(--thumb-size, 20px) / 2);
-      background-color: currentColor;
-      transition: transform 200ms;
-      pointer-events: auto;
+        &.expanded {
+            top: 0;
+            height: var(--active-track-height, 20px);
+        }
+
+        .back {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: var(--background-opacity);
+            background-color: currentColor;
+        }
+
+        .fore {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            transform-origin: left;
+            transition: transform var(--_move-duration) ease-out;
+            background-color: currentColor;
+        }
+
+        .tick {
+            position: absolute;
+            top: 50%;
+            width: var(--tick-size, 4px);
+            height: var(--tick-size, 4px);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            background-color: currentColor;
+        }
+
+        .tick-active {
+            background-color: var(--tick-active-color, #fff);
+            /* Matches .fore so active ticks stay put while the fill animates. */
+            transition: left var(--_move-duration) ease-out;
+        }
     }
-  }
+
+    .ghost {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+
+        .ghost-handle {
+            position: absolute;
+            right: calc(var(--thumb-size, 20px) / -2);
+            top: calc(50% - var(--thumb-size, 20px) / 2);
+            width: var(--thumb-size, 20px);
+            height: var(--thumb-size, 20px);
+            border-radius: calc(var(--thumb-size, 20px) / 2);
+            background-color: currentColor;
+            opacity: 0;
+            transition: opacity 150ms;
+        }
+    }
+
+    .thumb {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        transition: transform var(--_move-duration) ease-out;
+
+        .handle {
+            position: absolute;
+            right: calc(var(--thumb-size, 20px) / -2);
+            top: calc(50% - var(--thumb-size, 20px) / 2);
+            width: var(--thumb-size, 20px);
+            height: var(--thumb-size, 20px);
+            border-radius: calc(var(--thumb-size, 20px) / 2);
+            background-color: currentColor;
+            transition: transform 200ms;
+            pointer-events: auto;
+        }
+    }
 }
